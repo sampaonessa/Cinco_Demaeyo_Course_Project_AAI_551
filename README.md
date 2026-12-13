@@ -8,7 +8,7 @@
 #Project dependencies/environments/libraries, and how to install them on Windows or Mac. For Jupyter Notebook, specify the kernel information 
 
 
-  Pandas, numpy, pytest, and pytorch will need to be installed. They should be installed by the Jupyter notebook file, but if they are not, for Windows and Mac, install the dependencies using the following command in the terminal:
+  Pandas, numpy, pytest, and pytorch will need to be installed. They should be installed automatically by the Jupyter notebook file, but if they are not, for Windows and Mac, install the dependencies using the following command in the terminal:
   pip install pandas numpy pytest torch
   
 #How the project requirements (both Parts 1 and 2) and grading rubrics (on page 3) are met 
