@@ -4,11 +4,11 @@ class Billing_Account:
     '''
     def __init__(self, number, balance):
         self.number = number
-        self.balance = balance
+        self.balance = float(balance)
     def remove_funds(self, cost):
         self.balance -= cost
     def add_funds(self, gains):
-        self.balance -= gains
+        self.balance += gains
     def __str__(self):
         return "Account number is: " + str(self.number) + " current balance is: $" + str(self.balance)
     

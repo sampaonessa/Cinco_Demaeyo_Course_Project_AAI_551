@@ -10,4 +10,9 @@ class Restaurant:
         self.menu = pd.DataFrame(blankmenu)
     def import_menu(self,menu):
         self.menu = menu
+    def __str__(self):
+        return f'Restaurant: {self.name}'
+    def print_menu(self):
+        print(f'Menu for {self.name}:')
+        print(self.menu)
         
