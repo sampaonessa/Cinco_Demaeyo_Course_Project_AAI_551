@@ -8,7 +8,11 @@ class Restaurant:
         blankmenu = {'Item':[],
                     'Cost':[]}
         self.menu = pd.DataFrame(blankmenu)
-    def import_menu(self,menu):
+    def import_menu(self,filename):
+        '''
+        Imports a menu from a csv file. The csv file must have 2 columns: item name and item price.
+        '''
+        menu = pd.read_csv(filename)
         self.menu = menu
     def __str__(self):
         return f'Restaurant: {self.name}'
