@@ -12,11 +12,28 @@ class Restaurant:
         '''
         Imports a menu from a csv file. The csv file must have 2 columns: item name and item price.
         '''
-        menu = pd.read_csv(filename)
-        self.menu = menu
+        try:
+            menu = pd.read_csv(filename)
+            self.menu = menu
+        except FileNotFoundError:
+            print(f"File not found: {filename}")
+        except pd.errors.EmptyDataError:
+            print(f"File is empty: {filename}")
+    def add_item(self, item_name, item_price):
+        '''
+        Adds an item to the menu. The item name is a string, the item price is a float.
+        '''
+        new_item = pd.DataFrame({'Item':[item_name],'Cost':[item_price]})
+        self.menu = pd.concat([self.menu,new_item],ignore_index=True)
     def __str__(self):
+        '''
+        Overloaded string operator, use print_menu() to print the menu.
+        '''
         return f'Restaurant: {self.name}'
     def print_menu(self):
+        '''
+        Prints the menu of the restaurant. The menu is a dataFrame with 2 columns: item name and item price.
+        '''
         print(f'Menu for {self.name}:')
         print(self.menu)
         

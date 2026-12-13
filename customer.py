@@ -1,4 +1,5 @@
 import order as od
+import billing as bl
 
 class Customer:
     '''
@@ -6,7 +7,7 @@ class Customer:
     '''
     def __init__(self, name, account):
         self.name = name
-        self.account = account
+        self.account = bl.Billing_Account(account.number, account.balance)
         self.current_order = od.Order()
         self.order_history = []
     def changeName(self,new_name):

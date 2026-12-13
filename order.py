@@ -28,3 +28,14 @@ class Order:
         self.total = self.total + (self.total*tip_percentage)
     def __str__(self):
         return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
+    def __repr__(self):
+        return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
+    def __add__(self, other):
+        '''
+        Overloaded addition operator. Adds the total and the items of two orders together.
+        '''
+        if isinstance(other, Order):
+            other.total = self.total + other.total
+            other.items = self.items + other.items
+            return other
+        return NotImplemented
