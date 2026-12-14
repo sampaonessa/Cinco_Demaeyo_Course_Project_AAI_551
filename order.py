@@ -4,7 +4,7 @@ class Order:
     '''
     Represents an order. Contains the restaurant it was placed at, the items requested as a list of strings, and the total.
     '''
-    def __init__(self, restaurant = "No restaurant set", items = []):
+    def __init__(self, restaurant, items = []):
         self.restaurant = restaurant
         self.items = items
         self.calculate_total()
