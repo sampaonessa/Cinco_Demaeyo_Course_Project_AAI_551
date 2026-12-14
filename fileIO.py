@@ -29,7 +29,6 @@ def openCustomerCSV(filename):
     return customers
 
 
-import pandas as pd
 
 def saveCustomerCSV(customers, filename):
     '''
@@ -64,7 +63,7 @@ def openRestaurantCSVfolder(file_path):
     return restaurants
 
 
-def newCustomer(name, current_customers, account_balance=200):
+def newCustomer(name, current_customers, account_balance=20):
     '''
     Creates and returns a new customer. The name and account balance are passed in, and the account number is randomly generated. The number is checked against the current customers to ensure it is unique. The customer is then added to the dataframe of current customers and the dataframe is returned.
     '''
@@ -77,7 +76,20 @@ def newCustomer(name, current_customers, account_balance=200):
     new_account_number = str(random.randint(1000000000000000, 9999999999999999))
     while new_account_number in existing_numbers:
         new_account_number = str(random.randint(1000000000000000, 9999999999999999))
-        
+
+
+    try:
+        existing_name = {
+            cust.name for cust in current_customers['Customer']
+        }
+        if name in existing_name:
+            raise ValueError("A customer with this name already exists! Returning to main menu...")
+    except ValueError as e:
+        print("Error! ",e)
+        #print(current_customers)
+        return None
+
+    
     # Create the customer and append as a new row
     new_customer = cus.Customer(name, bl.Billing_Account(new_account_number, account_balance))
     new_row = pd.DataFrame({'Customer': [new_customer]})
@@ -87,11 +99,22 @@ def newCustomer(name, current_customers, account_balance=200):
     return current_customers
 
 
+def returningCustomer(name, current_customers):
+    try:
+        for cust in current_customers['Customer']:
+            if cust.name == name:
+                return cust
+        
+        # If the loop finishes without returning, raise the error
+        raise ValueError("Name not found!")
+        
+    except ValueError as e:
+        print("Error!", e)
+        return None
 
 
 
-
-
+'''
 customers = openCustomerCSV("customers.csv")
 
 customers = newCustomer("Zane", customers, 300)
@@ -100,3 +123,4 @@ print(customers)
 
 saveCustomerCSV(customers, "new_customers.csv")
 
+'''

@@ -1,5 +1,6 @@
 import order as od
 import billing as bl
+import restaurant as rs
 
 class Customer:
     '''
@@ -8,7 +9,7 @@ class Customer:
     def __init__(self, name, account):
         self.name = name
         self.account = bl.Billing_Account(account.number, account.balance)
-        self.current_order = od.Order()
+        self.current_order = od.Order(rs.Restaurant("default_name"))
         self.order_history = []
     def changeName(self,new_name):
         self.name = new_name
@@ -22,7 +23,7 @@ class Customer:
         '''
         self.order_history.append(self.current_order)
         self.account.remove_funds(self.current_order.total)
-        self.current_order = od.Order()
+        self.current_order = od.Order(rs.Restaurant("default_name"))
     def __str__(self):
         return f'Customer: {self.name}, Account: {self.account}, Current Order: {self.current_order}, Order History: {self.order_history}'
     
