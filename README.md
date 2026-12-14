@@ -1,7 +1,9 @@
-# Course_Project_AAI_551_Food_Delivery
+# Demaeyo!
+This is the final course project for AAI 551.
   This project consists of a back-end data management system for a food delivery service, including order placement, order tracking, payment processing, customer spending analysis, and future order predictions. We will create our own dataset of customers, restaurants, orders, payment accounts, and prediction models in order to test and incorporate our code. The system will be able to create orders, relay information about orders in progress to customers, remove payment from customers’ accounts, and use customer’s previous orders to determine which restaurant and which meal they will order next. Note that orders, accounts, and restaurants are all simulated, and there will not be a network implementation.
 
 #Project title 
+Demaeyo! Fast and well-structured food delivery backend. Features data structures, order prediction, and a text based interface.
 
 #Project description, including project overview and functionalities 
 #Project file/module structure 
