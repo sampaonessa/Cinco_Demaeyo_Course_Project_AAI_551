@@ -11,4 +11,6 @@ class Billing_Account:
         self.balance += gains
     def __str__(self):
         return "Account number is: " + str(self.number) + " current balance is: $" + str(self.balance)
+    def get_number(self):
+        return self.number
     
