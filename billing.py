@@ -9,10 +9,16 @@ class Billing_Account:
         self.number = number
         self.balance = float(balance)
     def remove_funds(self, cost):
-        self.balance -= cost
         '''
-        Subtracts a number from the balance.
+        Subtracts a number from the balance. Raises a ValueError if it goes below zero.
         '''
+        try:
+            if self.balance - cost > 0:
+                self.balance -= cost
+            else:
+                raise ValueError("Balance cannot go below zero!")
+        except ValueError as e:
+            print(e)
     def add_funds(self, gains):
         '''
         Adds a number to the balance.

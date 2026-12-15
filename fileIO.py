@@ -12,18 +12,25 @@ def openCustomerCSV(filename):
     '''
     Opens a csv file of customers and returns a dataframe of Customer objects.
     '''
+    #makes an empty dataframe to store customer objects in
     customers = pd.DataFrame(columns=['Customer'])
     try:
+        #Read the CSV
         df = pd.read_csv(filename)
         for index, row in df.iterrows():
+            #Instantiate an account, pass it to the customer constructor, then add it to the Dataframe by adding it to an empty dataframe and concatenating the new dataframe to the one declared outside the loop.
             account = bl.Billing_Account(row['Account Number'], row['Account Balance'])
             customer = cus.Customer(row['Name'], account)
             customer_df = pd.DataFrame({'Customer':[customer]})
             customers = pd.concat([customers, customer_df], ignore_index=True)
+    #None is returned if the file does not open correctly
     except FileNotFoundError:
         print(f"File not found: {filename}")
+        return None
     except pd.errors.EmptyDataError:
         print(f"File is empty: {filename}")
+        return None
+    #If no errors getting the file, the dataframe is returned.
     return customers
 
 
@@ -32,8 +39,9 @@ def saveCustomerCSV(customers, filename):
     '''
     Saves a dataframe of Customer objects to a csv file.
     '''
+    #starts with an empty list.
     rows = []
-    # Loop directly over the 'Customer' column to get the actual objects
+    # Loop directly over the 'Customer' column to get the actual objects and save them as plaintext as a list of dicts.
     for customer in customers['Customer']:
         rows.append({
             'Name': customer.name,
@@ -42,15 +50,19 @@ def saveCustomerCSV(customers, filename):
             'Current Order': customer.current_order,
             'Order History': customer.order_history
         })
-        
+    #Finally, the list of dicts is converted to a dataframe and written to the CSV.
     df = pd.DataFrame(rows, columns=['Name', 'Account Number', 'Account Balance', 'Current Order', 'Order History'])
     df.to_csv(filename, index=False)
 
 
 def openRestaurantCSVfolder(file_path):
+    '''
+    Opens a folder of CSV files containing restaurant menus. The menus are returned as a list of Restaurant objects, the file name for each CSV is the restaurant name, and the menu is imported as a DataFrame.
+    '''
     restaurants  = []
     try:
         for filename in os.listdir(file_path):
+            #For every CSV file, make a Restaurant with the file name as the name and the menu as a dataframe imported from the CSV file.
             if filename.endswith(".csv"):
                 restaurant_name = filename.split('/')[-1].split('.')[0]
                 current_restaurant = rs.Restaurant(restaurant_name)
@@ -58,6 +70,7 @@ def openRestaurantCSVfolder(file_path):
             restaurants.append(current_restaurant)
     except FileNotFoundError:
         print(f"File not found: {filename}")
+    #Finally, return the restaurants list.
     return restaurants
 
 
@@ -75,7 +88,7 @@ def newCustomer(name, current_customers, account_balance=20):
     while new_account_number in existing_numbers:
         new_account_number = str(random.randint(1000000000000000, 9999999999999999))
 
-
+    #Look for the reqyested name and make sure it is not already taken. If it is, raise a ValueError and return None, else move along.
     try:
         existing_name = {
             cust.name for cust in current_customers['Customer']
@@ -98,12 +111,16 @@ def newCustomer(name, current_customers, account_balance=20):
 
 
 def returningCustomer(name, current_customers):
+    '''
+    Searches for a customer in the dataframe and returns the customer with the passed in name.
+    '''    
     try:
+        #Iterate over all the customers in the Dataframe, return the one with the right name
         for cust in current_customers['Customer']:
             if cust.name == name:
                 return cust
         
-        # If the loop finishes without returning, raise the error
+        # If the loop finishes without returning, raise the error and return None
         raise ValueError("Name not found!")
         
     except ValueError as e:
