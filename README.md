@@ -20,6 +20,52 @@ pip install pandas numpy pytest torch
   
 # How the project requirements (both Parts 1 and 2) and grading rubrics (on page 3) are met 
 
+  # Requirements (Part 1)
+
+  
+
+      Have at least two meaningful, well-defined classes that have constructors, attributes, methods, and instance objects. These two classes must have a relationship: either inheritance or composition. Meaningful classes contain functional logic relevant to the problem (not empty or trivial structures).
+        The customer class and account class each fullfill this requirement alone, as they both have have constructors, attributes, methods, and instance objects. They are related by composition, a customer contains an account.
+      Define at least two meaningful, well-defined functions that contribute directly to solving the identified problem.
+        The newOrder function helps us define the items that a customer wishes to purchase, and the calculate_total function lets us automatically determine how much to charge. Functions are used extensively, another example is that the logged_in function lets us use the same control loop after login no matter if the user registered or logged into an existing name.
+      Use at least two advanced Python libraries for data and processing, such as matplotlib, PyTorch, NumPy, or Pandas. The libraries must provide critical functionality to the program and cannot be used in a superfluous way.
+        We use Pandas for storing of menus and for storage of customers. These are not superfluous as they allow us to write and read customer data to CSVs, and read menus from CSVs.
+      Include at least two distinct exception-handling scenarios (e.g., invalid input, file/data loading errors, type errors, runtime/math errors) and at least two functional Pytest test cases validating program logic.
+
+      Perform some meaningful data I/O, such as reading from a file or from a database, etc.
+        We read menus from CSV files, and we read and write customers to anad from a CSV.
+      Use at least two loop statements (for or while) and at least two if statements demonstrating logical control flow.
+        The main notebook file has at least two loops and two if statements, and many more are used.
+      Use at least two mutable types (list, dict, set) and two immutable types (number, string, tuple).
+        We use lists, and dataframes which are mutable, and floats and strings which are immutable.
+      Implement __str__() and at least one additional operator overload, e.g., __add__(), or __eq__() etc.
+        All of our defined classes have __str__() defined, and order has __add__() and __repr__() as well.
+      Include a proper docstring, header information, and meaningful comments for each module, class, and function. Docstrings must be placed immediately below the definition (class, function) or at the very beginning of a module.
+        We have extensively documented all of our code
+      __name__
+        The main function checks to be sure it is main before executing any logic.
+
+ 
+
+  # Requirements (Part 2): your program must have at least four components from the following:
+
+  
+      Comprehension of at least one core data type, e.g., list comprehension
+        List comprehension is used when scanning a user's input for the items that they wish to order.
+      One built-in library/module
+        We use the rand library to assign random account numbers to customer's accounts.
+      One special function, e.g., map, zip, filter, lambda, or reduce
+      Set operations
+        When adding a new customer, the customer names are handled as a set, and the set is searched for the desired name to make sure it is not taken.
+      Recursion
+      Closure
+      Decorator
+      getattr() or __getattr__()
+      One linear data structure (array, linked List, stack, or queue)
+
+  # Part 3: Grading rubrics
+    The project will meet all requirements set forth by the grading rubrics
+
 
 # Step-by-step and detailed instructions on how to run the program on Windows or Mac. 
   This project requires Python 3.14 and Jupyter Notebook. 

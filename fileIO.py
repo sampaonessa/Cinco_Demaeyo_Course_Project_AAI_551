@@ -4,8 +4,6 @@ import order as od
 import billing as bl
 import pandas as pd
 import numpy as np
-import pytest
-import torch
 import random
 import os
 
@@ -112,15 +110,3 @@ def returningCustomer(name, current_customers):
         print("Error!", e)
         return None
 
-
-
-'''
-customers = openCustomerCSV("customers.csv")
-
-customers = newCustomer("Zane", customers, 300)
-
-print(customers)
-
-saveCustomerCSV(customers, "new_customers.csv")
-
-'''
