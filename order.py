@@ -5,6 +5,9 @@ class Order:
     Represents an order. Contains the restaurant it was placed at, the items requested as a list of strings, and the total.
     '''
     def __init__(self, restaurant, items = []):
+        '''
+        Constructor that sets the restaurant, the items, and calculates the total.
+        '''
         self.restaurant = restaurant
         self.items = items
         self.calculate_total()
@@ -14,21 +17,31 @@ class Order:
         Calculates the total of the order based on the items and the restaurant's menu.
         '''
         self.total = 0
+        #For each item in the list, look up its corresponding value in the menu dataframe held by the restaurant object. Then add its value to the total.
         for item in self.items:
             if item in self.restaurant.menu['Item'].values:
                 item_cost = self.restaurant.menu.loc[self.restaurant.menu['Item'] == item, 'Cost'].values[0]
                 self.total += item_cost
             else:
                 print(f"Item '{item}' not found in {self.restaurant.name}'s menu.")
+
     
-    def add_tip(self,tip_percentage):
-        '''
-        Adds a tip to the total based on a passed in percentage.
-        '''
-        self.total = self.total + (self.total*tip_percentage)
+    '''
+    Adds a tip to the total based on a passed in percentage. This is our use of lambda for the Part 2
+    '''
+    add_tip = lambda self, tip_percentage: setattr(self, 'total', self.total + (self.total * (tip_percentage/100)))
+
+
+
     def __str__(self):
+        '''
+        Overloaded str operator, returns the restaurant, items, and total as a string
+        '''
         return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
     def __repr__(self):
+        '''
+        Overloaded repr operator, returns the restaurant, items, and total as a string. This is needed to print the list of orders in a customer's history
+        '''
         return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
     def __add__(self, other):
         '''

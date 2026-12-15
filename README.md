@@ -55,13 +55,9 @@ pip install pandas numpy pytest torch
       One built-in library/module
         We use the rand library to assign random account numbers to customer's accounts.
       One special function, e.g., map, zip, filter, lambda, or reduce
+        We use lamdba to add a tip to the order if requested by the user.
       Set operations
         When adding a new customer, the customer names are handled as a set, and the set is searched for the desired name to make sure it is not taken.
-      Recursion
-      Closure
-      Decorator
-      getattr() or __getattr__()
-      One linear data structure (array, linked List, stack, or queue)
 
   # Part 3: Grading rubrics
     The project will meet all requirements set forth by the grading rubrics

@@ -4,7 +4,11 @@ class Restaurant:
     Represents a restaurant that can be ordered from. The name is a string, the menu is a dataFrame with 2 columns: item name and item price.
     '''
     def __init__(self, name):
+        '''
+        Constructor that takes a name as a string. The menu is set as an empty dataframe with the correct columns, use import_menu to set the menu from a CSV.
+        '''
         self.name = name
+        #Make blank menu dict to convert to DataFrame with correct columns
         blankmenu = {'Item':[],
                     'Cost':[]}
         self.menu = pd.DataFrame(blankmenu)
@@ -13,8 +17,7 @@ class Restaurant:
         Imports a menu from a csv file. The csv file must have 2 columns: item name and item price.
         '''
         try:
-            menu = pd.read_csv(filename)
-            self.menu = menu
+            self.menu = pd.read_csv(filename)
         except FileNotFoundError:
             print(f"File not found: {filename}")
         except pd.errors.EmptyDataError:
@@ -27,7 +30,7 @@ class Restaurant:
         self.menu = pd.concat([self.menu,new_item],ignore_index=True)
     def __str__(self):
         '''
-        Overloaded string operator, use print_menu() to print the menu.
+        Overloaded string operator, I opted to not print the menu here to save space. You can use print_menu() to print the menu.
         '''
         return f'Restaurant: {self.name}'
     def print_menu(self):
