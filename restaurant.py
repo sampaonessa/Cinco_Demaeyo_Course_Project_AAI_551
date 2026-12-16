@@ -18,10 +18,17 @@ class Restaurant:
         '''
         try:
             self.menu = pd.read_csv(filename)
-        except FileNotFoundError:
+            if "Item" and "Cost" not in self.menu.columns:
+                raise ValueError(f"Missing 'Item' or 'Cost' column. Found: {self.menu.columns.tolist()}")
+        except FileNotFoundError as e:
             print(f"File not found: {filename}")
-        except pd.errors.EmptyDataError:
+            raise e
+        except pd.errors.EmptyDataError as e:
             print(f"File is empty: {filename}")
+            raise e
+        except ValueError as e:
+            print(e)
+            raise e
     def add_item(self, item_name, item_price):
         '''
         Adds an item to the menu. The item name is a string, the item price is a float.

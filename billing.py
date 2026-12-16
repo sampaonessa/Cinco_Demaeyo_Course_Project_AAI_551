@@ -6,7 +6,7 @@ class Billing_Account:
         '''
         Constructor that takes a passed-in balance and account number.
         '''
-        self.number = number
+        self.number = str(number)
         self.balance = float(balance)
     def remove_funds(self, cost):
         '''

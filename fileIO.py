@@ -24,12 +24,15 @@ def openCustomerCSV(filename):
             customer_df = pd.DataFrame({'Customer':[customer]})
             customers = pd.concat([customers, customer_df], ignore_index=True)
     #None is returned if the file does not open correctly
-    except FileNotFoundError:
+    except FileNotFoundError as e:
         print(f"File not found: {filename}")
-        return None
-    except pd.errors.EmptyDataError:
+        raise e
+    except KeyError as e:
+        print("customers file is not formatted correctly!")
+        raise ValueError("customer CSV file is missing columns")
+    except pd.errors.EmptyDataError as e:
         print(f"File is empty: {filename}")
-        return None
+        raise e
     #If no errors getting the file, the dataframe is returned.
     return customers
 
@@ -39,20 +42,24 @@ def saveCustomerCSV(customers, filename):
     '''
     Saves a dataframe of Customer objects to a csv file.
     '''
-    #starts with an empty list.
-    rows = []
-    # Loop directly over the 'Customer' column to get the actual objects and save them as plaintext as a list of dicts.
-    for customer in customers['Customer']:
-        rows.append({
-            'Name': customer.name,
-            'Account Number': customer.account.get_number(),
-            'Account Balance': customer.account.balance,
-            'Current Order': customer.current_order,
-            'Order History': customer.order_history
-        })
-    #Finally, the list of dicts is converted to a dataframe and written to the CSV.
-    df = pd.DataFrame(rows, columns=['Name', 'Account Number', 'Account Balance', 'Current Order', 'Order History'])
-    df.to_csv(filename, index=False)
+    try:
+        #starts with an empty list.
+        rows = []
+        # Loop directly over the 'Customer' column to get the actual objects and save them as plaintext as a list of dicts.
+        for customer in customers['Customer']:
+            rows.append({
+                'Name': customer.name,
+                'Account Number': customer.account.get_number(),
+                'Account Balance': customer.account.balance,
+                'Current Order': customer.current_order,
+                'Order History': customer.order_history
+            })
+        #Finally, the list of dicts is converted to a dataframe and written to the CSV.
+        df = pd.DataFrame(rows, columns=['Name', 'Account Number', 'Account Balance', 'Current Order', 'Order History'])
+        df.to_csv(filename, index=False)
+    except (PermissionError, FileNotFoundError, IsADirectoryError) as e:
+        print(f"Error saving customer file: {e}")
+        raise e
 
 
 def openRestaurantCSVfolder(file_path):
@@ -67,9 +74,13 @@ def openRestaurantCSVfolder(file_path):
                 restaurant_name = filename.split('/')[-1].split('.')[0]
                 current_restaurant = rs.Restaurant(restaurant_name)
                 current_restaurant.import_menu(os.path.join(file_path, filename))
-            restaurants.append(current_restaurant)
-    except FileNotFoundError:
-        print(f"File not found: {filename}")
+                restaurants.append(current_restaurant)
+    except FileNotFoundError as e:
+        print(f"File not found: {file_path}")
+        raise e
+    except pd.errors.EmptyDataError as e:
+        print(f"File is empty: {file_path}")
+        raise e
     #Finally, return the restaurants list.
     return restaurants
 

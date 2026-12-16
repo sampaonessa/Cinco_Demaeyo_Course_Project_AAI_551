@@ -4,7 +4,7 @@ Tests file loading and saving functions
 import pandas as pd 
 import pytest
 import restaurant as rs
-import runtime as run
+import fileIO as run
 
 def write(path, text):
     path.write_text(text)
@@ -26,7 +26,7 @@ def test_open_customers_empty_file(tmp_path):
 
 def test_open_customers_wrong_columns(tmp_path):
     bad = write(tmp_path/"bad.csv","Name,Balance\nJohn,300\n")
-    with pytest.raises(ValueError, match="missing colums"):
+    with pytest.raises(ValueError, match="missing columns"):
         run.openCustomerCSV(bad)
 
 def test_open_customers_bad_balance(tmp_path):
