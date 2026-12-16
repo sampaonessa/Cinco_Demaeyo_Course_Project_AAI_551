@@ -1,9 +1,10 @@
 Name,Account Number,Account Balance,Current Order,Order History
-John,3233180000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-Sam,2081790000000000.0,238.98,Order from Restaurant: default_name with items: [] and total: $0,[]
-Joe,9871000000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-Susan,4674850000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-Rebecca,3232300000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-Randall,3030240000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-Nia,2906890000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
-lloyd,3850540000000000.0,6.6,Order from Restaurant: default_name with items: [] and total: $0,[]
+John,3233180000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Sam,2081790000000000.0,227.55599999999998,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: Chick-fil-A with items: ['Spicy Chicken Sandwich', 'Mac & Cheese'] and total: $11.42]"
+Joe,9871000000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Susan,4674850000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Rebecca,3232300000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Randall,3030240000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Nia,2906890000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Lloyd,3850540000000000.0,6.6,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Terry,9969644894191520.0,17.3108,Order from Restaurant: default_name with items: [] and total: $0.00,[]

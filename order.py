@@ -24,6 +24,7 @@ class Order:
                 self.total += item_cost
             else:
                 print(f"Item '{item}' not found in {self.restaurant.name}'s menu.")
+                self.items.remove(item)
 
     
     '''
@@ -37,12 +38,12 @@ class Order:
         '''
         Overloaded str operator, returns the restaurant, items, and total as a string
         '''
-        return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
+        return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total:.2f}'
     def __repr__(self):
         '''
         Overloaded repr operator, returns the restaurant, items, and total as a string. This is needed to print the list of orders in a customer's history
         '''
-        return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total}'
+        return f'Order from {self.restaurant} with items: {self.items} and total: ${self.total:.2f}'
     def __add__(self, other):
         '''
         Overloaded addition operator. Adds the total and the items of two orders together.
