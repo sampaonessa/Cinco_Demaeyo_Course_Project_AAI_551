@@ -1,9 +1,9 @@
 Name,Account Number,Account Balance,Current Order,Order History
-John,3.23318E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-Sam,2.08179E+15,238.98,Order from Restaurant: default_name with items: [] and total: $0,"[Order from Restaurant: Chipotle with items: ['Chicken Burrito', 'Steak Burrito'] and total: $24.639999999999997, Order from Restaurant: Chipotle with items: ['Chicken Burrito', 'Steak Burrito'] and total: $22.4, Order from Restaurant: Wendy's with items: [] and total: $0.0]"
-Joe,9.871E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-Susan,4.67485E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-Rebecca,3.2323E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-Randall,3.03024E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-Nia,2.90689E+15,300,Order from Restaurant: default_name with items: [] and total: $0,[]
-lloyd,3.85054E+15,6.6,Order from Restaurant: default_name with items: [] and total: $0,[]
+John,3233180000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+Sam,2081790000000000.0,238.98,Order from Restaurant: default_name with items: [] and total: $0,[]
+Joe,9871000000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+Susan,4674850000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+Rebecca,3232300000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+Randall,3030240000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+Nia,2906890000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0,[]
+lloyd,3850540000000000.0,6.6,Order from Restaurant: default_name with items: [] and total: $0,[]
