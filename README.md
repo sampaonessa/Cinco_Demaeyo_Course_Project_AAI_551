@@ -91,6 +91,8 @@ pip install pandas numpy pytest torch
  - Project name and idea - Sampson Paonessa
  - Main control loops functionality - Sampson Paonessa
  - Testing with PyTest - Kaitlyn Adams
+ - PyTorch prediction functionality - Kaitlyn Adams
+ - Video Demonstration - Sampson Paonessa
 
 # Project Video - YouTube Unlisted Link
 Coming soon...
