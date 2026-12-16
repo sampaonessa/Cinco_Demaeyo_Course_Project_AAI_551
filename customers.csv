@@ -1,7 +1,7 @@
 Name,Account Number,Account Balance,Current Order,Order History
-John,3233180000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+John,3233180000000000.0,249.17790000000005,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: Burger King with items: ['Whopper'] and total: $8.49, Order from Restaurant: Popeyes with items: ['Buttermilk Biscuit'] and total: $1.64]"
 Sam,2081790000000000.0,214.9697,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: Subway with items: ['Bag of Chips'] and total: $2.23, Order from Restaurant: Chipotle with items: ['Chicken Burrito'] and total: $10.35]"
-Joe,9871000000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
+Joe,9871000000000000.0,279.77799999999996,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: KFC with items: ['Famous Bowl'] and total: $6.62, Order from Restaurant: KFC with items: ['Famous Bowl'] and total: $6.68, Order from Restaurant: Burger King with items: ['8 Piece Chicken Nuggets'] and total: $5.59, Order from Restaurant: Subway with items: ['Chocolate Chip Cookie'] and total: $1.33, Order from Restaurant: Chipotle with items: [] and total: $0.00]"
 Susan,4674850000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
 Rebecca,3232300000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
 Randall,3030240000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
