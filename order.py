@@ -4,13 +4,16 @@ class Order:
     '''
     Represents an order. Contains the restaurant it was placed at, the items requested as a list of strings, and the total.
     '''
-    def __init__(self, restaurant, items = []):
+    def __init__(self, restaurant, items = [], total = 0):
         '''
         Constructor that sets the restaurant, the items, and calculates the total.
         '''
         self.restaurant = restaurant
         self.items = items
-        self.calculate_total()
+        if total == 0:
+            self.calculate_total()
+        else:
+            self.set_total(total)
 
     def calculate_total(self):
         '''
@@ -32,7 +35,11 @@ class Order:
     '''
     add_tip = lambda self, tip_percentage: setattr(self, 'total', self.total + (self.total * (tip_percentage/100)))
 
-
+    def set_total(self, total):
+        '''
+        sets the total variable
+        '''
+        self.total = total
 
     def __str__(self):
         '''

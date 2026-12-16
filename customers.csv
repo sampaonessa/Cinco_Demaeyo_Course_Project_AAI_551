@@ -1,6 +1,6 @@
 Name,Account Number,Account Balance,Current Order,Order History
 John,3233180000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
-Sam,2081790000000000.0,227.55599999999998,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: Chick-fil-A with items: ['Spicy Chicken Sandwich', 'Mac & Cheese'] and total: $11.42]"
+Sam,2081790000000000.0,214.9697,Order from Restaurant: default_name with items: [] and total: $0.00,"[Order from Restaurant: Subway with items: ['Bag of Chips'] and total: $2.23, Order from Restaurant: Chipotle with items: ['Chicken Burrito'] and total: $10.35]"
 Joe,9871000000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
 Susan,4674850000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]
 Rebecca,3232300000000000.0,300.0,Order from Restaurant: default_name with items: [] and total: $0.00,[]

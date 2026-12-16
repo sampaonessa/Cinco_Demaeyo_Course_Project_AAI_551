@@ -20,7 +20,11 @@ def openCustomerCSV(filename):
         for index, row in df.iterrows():
             #Instantiate an account, pass it to the customer constructor, then add it to the Dataframe by adding it to an empty dataframe and concatenating the new dataframe to the one declared outside the loop.
             account = bl.Billing_Account(row['Account Number'], row['Account Balance'])
-            customer = cus.Customer(row['Name'], account)
+            #Processes the column holding the order history so it can be properly imported into the new Customer object.
+            order_history_str = row['Order History']
+            order_history_str = order_history_str.strip("[]'")
+            order_history_list = [item.strip() for item in order_history_str.split(",")]
+            customer = cus.Customer(row['Name'], account,order_history_list)
             customer_df = pd.DataFrame({'Customer':[customer]})
             customers = pd.concat([customers, customer_df], ignore_index=True)
     #None is returned if the file does not open correctly
