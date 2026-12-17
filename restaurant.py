@@ -18,6 +18,7 @@ class Restaurant:
         '''
         try:
             self.menu = pd.read_csv(filename)
+            #Checks to make sure the menu is in the expected format. If it is not, we raise an error.
             if "Item" and "Cost" not in self.menu.columns:
                 raise ValueError(f"Missing 'Item' or 'Cost' column. Found: {self.menu.columns.tolist()}")
         except FileNotFoundError as e:

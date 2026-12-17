@@ -1,9 +1,7 @@
 import restaurant as rs
 import customer as cus
-import order as od
 import billing as bl
 import pandas as pd
-import numpy as np
 import random
 import os
 

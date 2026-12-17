@@ -140,7 +140,7 @@ class OrderPrediction:
                 ]
 
                 counts = {}
-
+                #Counting the number of times a restaurant name appears
                 for order in previous_orders:
                     name = order.restaurant.name
                     counts[name] = counts.get(name, 0) + 1
@@ -151,14 +151,14 @@ class OrderPrediction:
                     totals[-1],
                     max(counts.values()) / len(totals)
                 ]
-
+                #Iterating over order history
                 next_order = history[i]
 
                 restaurant_name = next_order.restaurant.name
 
                 if restaurant_name not in self.restaurant_names:
                     continue
-
+                #Adding features to the X list that will be used to train
                 X.append(features)
 
                 restaurant_targets.append(
@@ -205,7 +205,7 @@ class OrderPrediction:
                 total_output,
                 y_total
             )
-
+            #Determining the loss function
             loss = loss_restaurant + loss_total
 
             loss.backward()

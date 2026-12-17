@@ -1,5 +1,3 @@
-import restaurant as rs
-
 class Order:
     '''
     Represents an order. Contains the restaurant it was placed at, the items requested as a list of strings, and the total.
