@@ -68,7 +68,7 @@ pip install pandas numpy pytest torch
   This project requires Python 3.14 and Jupyter Notebook. 
    - First, download the repository by clicking the green download button and clicking "download as ZIP". You must then navigate to your Downloads folder and extract the files by right clicking on the .zip file and clicking extract. The default folder for extraction should be used.
    - Next, install Anaconda from this download link:
-  https://www.anaconda.com/download
+  (https://www.anaconda.com/download)
    - Click Get Started under Free Download, click Sign Up, Enter your email and set a strong password. Accept the terms and click sign up with email, and verify your email address
    - Download the installer for your operating system and run it. Click Next, I agree, Next, Next. Do NOT check “Add installation to my PATH environment variable, just click install. Click Next, Next, finish. After it has installed, search your installed applications for "Jupyter Notebook" and open the first result.
    - A browser window will open with a list of files on your computer. from there, click "Downloads", then click "Cinco_Demaeyo_Course_Project_AAI_551_Food_Delivery", then click main.ipynb to open it. 
@@ -95,4 +95,5 @@ pip install pandas numpy pytest torch
  - Video Demonstration - Sampson Paonessa
 
 # Project Video - YouTube Unlisted Link
-Coming soon...
+(https://youtu.be/_POxDCCZYIw)
+
