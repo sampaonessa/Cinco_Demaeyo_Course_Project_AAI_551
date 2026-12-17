@@ -13,7 +13,7 @@ Customers are their own objects, defined by us. Each customer has a name, stored
 
 # Project dependencies/environments/libraries, and how to install them on Windows or Mac. For Jupyter Notebook, specify the kernel information 
 
- - This project requires 3.14.6 | packaged by Anaconda, Inc. This kernel will be installed when you follow the directions to install Anaconda below.
+ - This project requires Python 3.14.6 | packaged by Anaconda, Inc. This kernel will be installed when you follow the directions to install Anaconda below.
  - Pandas, pytest, and pytorch will need to be installed. They should be installed by the first window in the main Jupyter notebook file, but if they are not, for Windows and Mac, install the dependencies using the following command in the terminal:
 
 
@@ -32,9 +32,9 @@ pip install pandas numpy pytest torch
 - Use at least two advanced Python libraries for data and processing, such as matplotlib, PyTorch, NumPy, or Pandas. The libraries must provide critical functionality to the program and cannot be used in a superfluous way.
   * We use Pandas for storing of menus and for storage of customers. These are not superfluous as they allow us to write and read customer data to CSVs, and read menus from CSVs. We also use Pytorch for our customer order prediction algorithm.
 - Include at least two distinct exception-handling scenarios (e.g., invalid input, file/data loading errors, type errors, runtime/math errors) and at least two functional Pytest test cases validating program logic.
-  * Our test_fileIO.py file tests for a wide range of fileIO and incorrect data type errors, which are all handled by our class methods.
+  * Our test_fileIO.py file tests for a wide range of fileIO, invalid input, and incorrect data type errors, which are all handled by our class methods.
 - Perform some meaningful data I/O, such as reading from a file or from a database, etc.
-  * We read menus from CSV files, and we read and write customers to anad from a CSV.
+  * We read menus from CSV files, and we read and write customers to and from a CSV.
 - Use at least two loop statements (for or while) and at least two if statements demonstrating logical control flow.
   * The main notebook file has at least two loops and two if statements, and many more are used.
 - Use at least two mutable types (list, dict, set) and two immutable types (number, string, tuple).
