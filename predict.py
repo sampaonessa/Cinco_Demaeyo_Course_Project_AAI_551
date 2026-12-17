@@ -5,11 +5,11 @@ import numpy as np
 
 
 class RestaurantPredictor(nn.Module):
-    """
+    '''
     Neural network with two prediction heads:
     1. Restaurant classification
     2. Order total regression
-    """
+    '''
 
     def __init__(self, input_size, num_restaurants):
         super().__init__()
@@ -30,6 +30,9 @@ class RestaurantPredictor(nn.Module):
         self.total_head = nn.Linear(16, 1)
     
     def forward(self, x):
+        '''
+        Tells the network what to use to predict the next step.
+        '''
         features = self.shared(x)
 
         restaurant_output = self.restaurant_head(features)
@@ -39,9 +42,9 @@ class RestaurantPredictor(nn.Module):
 
 
 class OrderPrediction:
-    """
+    '''
     Handles training and making predictions.
-    """
+    '''
 
     def __init__(self, restaurants):
         self.restaurant_names = []
@@ -70,10 +73,9 @@ class OrderPrediction:
         )
 
     def get_features(self, customer):
-        """
-        Converts a customer's order history into
-        numerical features.
-        """
+        '''
+        Converts a customer's order history into numerical features.
+        '''
 
         history = customer.order_history
 
@@ -100,29 +102,28 @@ class OrderPrediction:
         most_common_percentage = (
             max(restaurant_counts.values()) / order_count
         )
-
+        #These are the features that the neural network needs to operate on.
         features = [
             average_total,
             order_count,
             latest_total,
             most_common_percentage
         ]
-
+        #Returns features as a tensor
         return torch.tensor(
             features,
             dtype=torch.float32
         )
 
     def train(self, customers, epochs=200):
-        """
-        Creates training examples from consecutive orders
-        and trains the model.
-        """
+        '''
+        Creates training examples from consecutive orders and trains the model.
+        '''
 
         X = []
         restaurant_targets = []
         total_targets = []
-        #Iterates over 
+        #Iterates over each customer, reads their order history to find their most used restaurant and their average total, and adds them to the X list.
 
         for customer in customers:
 
@@ -174,7 +175,7 @@ class OrderPrediction:
             raise ValueError(
                 "Not enough order history to train."
             )
-
+        #The list of restaurants and totals is converted to a torch for data processing, and the target values are converted to torches as well
         X = torch.tensor(X, dtype=torch.float32)
 
         y_restaurant = torch.tensor(
@@ -186,11 +187,11 @@ class OrderPrediction:
             total_targets,
             dtype=torch.float32
         ).reshape(-1, 1)
-
+        #Training step 
         self.model.train()
 
         for epoch in range(epochs):
-
+            #Uses the zero_grad optimizer to narrow down a prediction value.
             self.optimizer.zero_grad()
 
             restaurant_output, total_output = self.model(X)
@@ -217,14 +218,15 @@ class OrderPrediction:
                 )
 
     def predict(self, customer):
-        """
+        '''
         Predicts the next restaurant and order total.
-        """
+        '''
 
         self.model.eval()
-
+        #Features to pass to the model
         features = self.get_features(customer)
 
+        #Saves the prediction results to local variables after the model is done and returns their values as part of a dict.
         with torch.no_grad():
 
             restaurant_output, total_output = self.model(
@@ -253,5 +255,6 @@ class OrderPrediction:
         '''
         Prints the prediction in a readable format.
         '''
+        #Runs prediction
         prediction = self.predict(customer)
         print(f"Your next order will be from: {prediction.get("restaurant")} and the total will be: $ {prediction.get("estimated_total"):.2f}. Our confidence score is:  { prediction.get("confidence")} " )
